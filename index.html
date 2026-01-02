@@ -2,173 +2,229 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>For Anisha 💗</title>
+<title>For Anisha 🌸</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
+/* ================= RESET ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
 body{
-  background:linear-gradient(135deg,#ffd6e8,#ffe9f3,#fff);
-  font-family:'Poppins',sans-serif;
-  overflow:hidden;
-}
-
-/* ===== 16:9 FRAME ===== */
-.frame{
   width:100vw;
-  height:56.25vw;      /* 16:9 */
-  max-height:100vh;
-  max-width:177.78vh;
-  margin:auto;
-  position:relative;
+  height:100vh;
+  background:linear-gradient(135deg,#ffd6e8,#ffc2d9,#ffe4f0);
   overflow:hidden;
+  font-family:'Poppins',sans-serif;
 }
 
-/* ===== BACKGROUND ANIMATION ===== */
-.bg{
+/* ================= FLOWER BACKGROUND ================= */
+.flower{
   position:absolute;
-  inset:0;
-  background:
-    radial-gradient(circle at 20% 30%,#ffb3c6,transparent 40%),
-    radial-gradient(circle at 80% 70%,#ffc2d1,transparent 40%);
-  animation:bgMove 10s ease-in-out infinite alternate;
-}
-@keyframes bgMove{
-  from{filter:hue-rotate(0deg);}
-  to{filter:hue-rotate(10deg);}
+  font-size:32px;
+  animation:floatFlower linear infinite;
+  opacity:0.85;
 }
 
-/* ===== FLOATING SHAPES ===== */
-.shape{
-  position:absolute;
-  width:60px;
-  height:60px;
-  border-radius:50%;
-  background:rgba(255,105,180,.25);
-  animation:float 12s linear infinite;
-}
-@keyframes float{
-  from{transform:translateY(120%) scale(.8);}
-  to{transform:translateY(-120%) scale(1.3);}
+@keyframes floatFlower{
+  from{
+    transform:translateY(110vh) rotate(0deg);
+    opacity:0;
+  }
+  10%{opacity:1;}
+  to{
+    transform:translateY(-10vh) rotate(360deg);
+    opacity:0;
+  }
 }
 
-/* ===== STEPS ===== */
-.step{
-  position:absolute;
-  inset:0;
+/* ================= CONTAINER ================= */
+#container{
+  width:100%;
+  height:100%;
   display:flex;
-  flex-direction:column;
   align-items:center;
   justify-content:center;
-  text-align:center;
-  padding:20px;
-  opacity:0;
-  transform:scale(.85);
-  transition:1s ease;
+  position:relative;
 }
+
+/* ================= STEPS ================= */
+.step{
+  position:absolute;
+  width:100%;
+  text-align:center;
+  padding:40px;
+  opacity:0;
+  transform:scale(0.8);
+  transition:all 1.4s ease;
+  pointer-events:none;
+}
+
 .step.active{
   opacity:1;
   transform:scale(1);
+  pointer-events:auto;
 }
 
+/* ================= TEXT ================= */
 h1{
   font-family:'Great Vibes',cursive;
-  font-size:3.2em;
-  color:#ff4d8d;
-  margin-bottom:15px;
+  font-size:4.5em;
+  color:#ff2f92;
+  margin-bottom:25px;
+  text-shadow:
+    0 0 15px #ff5fa2,
+    0 0 35px #ff9ac7;
 }
 
 p{
-  max-width:600px;
-  color:#7a2d45;
-  font-size:1.05em;
-  line-height:1.8;
-  margin-bottom:25px;
+  font-size:1.4em;
+  max-width:750px;
+  margin:0 auto 30px;
+  line-height:1.8em;
+  color:#6b0037;
 }
 
+/* ================= BUTTON ================= */
 .btn{
-  padding:14px 36px;
+  padding:16px 45px;
+  font-size:1.2em;
   border:none;
-  border-radius:30px;
-  background:#ff5f9e;
-  color:#fff;
-  font-size:1em;
+  border-radius:50px;
   cursor:pointer;
-  box-shadow:0 10px 30px rgba(255,95,158,.4);
-  transition:.3s;
+  background:linear-gradient(135deg,#ff4d88,#ff85b3);
+  color:white;
+  box-shadow:
+    0 0 20px rgba(255,77,136,0.8),
+    0 0 50px rgba(255,133,179,0.6);
+  transition:all 0.4s ease;
 }
-.btn:hover{transform:scale(1.1);}
+
+.btn:hover{
+  transform:scale(1.15);
+  box-shadow:
+    0 0 40px #ff2f92,
+    0 0 80px rgba(255,133,179,1);
+}
+
+/* ================= HEART BLAST ================= */
+.heart{
+  position:absolute;
+  font-size:28px;
+  animation:heartBlast 2s ease-out forwards;
+}
+
+@keyframes heartBlast{
+  0%{
+    transform:scale(0);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-250px) scale(1.8);
+    opacity:0;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<div class="frame">
-  <div class="bg"></div>
+<div id="container">
 
-  <!-- floating shapes -->
-  <div class="shape" style="left:10%;animation-duration:14s;"></div>
-  <div class="shape" style="left:40%;animation-duration:18s;"></div>
-  <div class="shape" style="left:70%;animation-duration:16s;"></div>
+<!-- STEP 1 -->
+<div class="step active" id="step1">
+  <h1>Hello 🌸</h1>
+  <p>
+    This isn’t anything complicated.  
+    Just a small moment,  
+    made gently… only for you.
+  </p>
+  <button class="btn" onclick="nextStep(2)">Touch</button>
+</div>
 
-  <!-- STEP 1 -->
-  <div class="step active" id="s1">
-    <h1>Hello 🌸</h1>
-    <p>This is something small… but made with care.</p>
-    <button class="btn" onclick="go(2)">Tap</button>
-  </div>
+<!-- STEP 2 -->
+<div class="step" id="step2">
+  <h1>Anisha 💗</h1>
+  <p>
+    Some names don’t need explanations.  
+    They simply carry warmth,  
+    softness, and calm.
+  </p>
+  <button class="btn" onclick="nextStep(3)">Continue</button>
+</div>
 
-  <!-- STEP 2 -->
-  <div class="step" id="s2">
-    <h1>Anisha 💗</h1>
-    <p>
-      Some people bring calm without trying.  
-      This is just a reminder of that.
-    </p>
-    <button class="btn" onclick="go(3)">Next</button>
-  </div>
+<!-- STEP 3 -->
+<div class="step" id="step3">
+  <h1>A Quiet Feeling ✨</h1>
+  <p>
+    Not everything needs to be said aloud.  
+    Some feelings are better  
+    when they arrive softly.
+  </p>
+  <button class="btn" onclick="heartExplosion();nextStep(4)">Next</button>
+</div>
 
-  <!-- STEP 3 -->
-  <div class="step" id="s3">
-    <h1>Just a Wish ✨</h1>
-    <p>
-      May your days feel lighter,  
-      your smile more frequent,  
-      and your heart always safe.
-    </p>
-    <button class="btn" onclick="go(4)">Continue</button>
-  </div>
+<!-- STEP 4 -->
+<div class="step" id="step4">
+  <h1>No Pressure 🌷</h1>
+  <p>
+    This isn’t a question.  
+    This isn’t a demand.  
+    Just a moment meant to feel warm.
+  </p>
+  <button class="btn" onclick="nextStep(5)">One Last</button>
+</div>
 
-  <!-- STEP 4 -->
-  <div class="step" id="s4">
-    <h1>No Pressure 🌷</h1>
-    <p>
-      Nothing expected.  
-      Nothing asked.  
-      Just wishing you genuine happiness.
-    </p>
-    <button class="btn" onclick="go(5)">Last</button>
-  </div>
+<!-- STEP 5 -->
+<div class="step" id="step5">
+  <h1>Always 🌙</h1>
+  <p>
+    Wherever life takes you,  
+    I hope it treats you kindly.  
+    That’s all.
+  </p>
+</div>
 
-  <!-- STEP 5 -->
-  <div class="step" id="s5">
-    <h1>Stay Smiling 💖</h1>
-    <p>
-      That’s all.  
-      That’s enough.
-    </p>
-  </div>
 </div>
 
 <script>
-function go(n){
+/* ================= STEP CONTROL ================= */
+function nextStep(n){
   document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
-  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('step'+n).classList.add('active');
+}
+
+/* ================= FLOWER RAIN ================= */
+const flowers=["🌸","🌷","🌹","💐","🌺"];
+setInterval(()=>{
+  const f=document.createElement("div");
+  f.className="flower";
+  f.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),12000);
+},300);
+
+/* ================= HEART BLAST ================= */
+function heartExplosion(){
+  for(let i=0;i<25;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💗";
+    h.style.left=(50+Math.random()*20-10)+"vw";
+    h.style.top="60vh";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),2000);
+  }
 }
 </script>
 
 </body>
-</html>
+  </html>
